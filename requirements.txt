@@ -1,0 +1,23 @@
+# Core dependencies
+pandas>=2.0.0
+numpy>=1.24.0
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0
+
+# Data fetching
+yfinance>=0.2.0
+
+# Technical analysis
+ta>=0.11.0
+
+# Visualization
+plotly>=5.15.0
+streamlit>=1.30.0
+streamlit-lightweight-charts-pro>=0.1.0
+
+# Progress bars
+tqdm>=4.65.0
+
+# AI/Agent framework
+agno>=0.0.1
+ollama>=0.1.0

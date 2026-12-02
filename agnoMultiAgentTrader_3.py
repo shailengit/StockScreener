@@ -12,11 +12,16 @@ from agno.models.ollama import Ollama
 
 # --- 0. Model Configuration ---
 # Configure the Ollama model ID to use for all agents
-OLLAMA_MODEL_ID = "glm-5:cloud"  # Default model for primary agents
-OLLAMA_MODEL_ID_FALLBACK = "glm-5:cloud"     # Fallback/secondary model (used for Fundamental Specialist)
+OLLAMA_MODEL_ID = os.getenv("OLLAMA_MODEL_ID", "glm-5:cloud")  # Default model for primary agents
+OLLAMA_MODEL_ID_FALLBACK = os.getenv("OLLAMA_MODEL_ID_FALLBACK", "glm-5:cloud")  # Fallback/secondary model
 
 # --- 1. Database Configuration & Helper Functions ---
-DB_URL = 'postgresql://postgres:sarina00@127.0.0.1:5431/sp1500_1d'
+DB_USER = os.getenv("DB_USER", "postgres")
+DB_PASSWORD = os.getenv("DB_PASSWORD", "sarina00")
+DB_HOST = os.getenv("DB_HOST", "127.0.0.1")
+DB_PORT = os.getenv("DB_PORT", "5431")
+DB_NAME = os.getenv("DB_NAME", "sp1500_1d")
+DB_URL = f'postgresql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}'
 
 ENGINE = create_engine(
     DB_URL,

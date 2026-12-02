@@ -46,11 +46,12 @@ from ta.others import (
 )
 
 # ── DB config (mirrors sp1500_database_technical.py) ─────────────────────────
-DB_USER     = "postgres"
-DB_PASSWORD = "sarina00"
-DB_HOST     = "127.0.0.1"
-DB_PORT     = "5431"
-DB_NAME     = "sp1500_1d"
+import os
+DB_USER     = os.getenv("DB_USER", "postgres")
+DB_PASSWORD = os.getenv("DB_PASSWORD", "sarina00")
+DB_HOST     = os.getenv("DB_HOST", "127.0.0.1")
+DB_PORT     = os.getenv("DB_PORT", "5431")
+DB_NAME     = os.getenv("DB_NAME", "sp1500_1d")
 
 
 # ── Indicator Help Registry ─────────────────────────────────────────────────────

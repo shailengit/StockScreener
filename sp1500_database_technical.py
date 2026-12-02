@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import yfinance as yf
 import re
@@ -6,6 +7,8 @@ from sqlalchemy import create_engine, text
 from datetime import datetime
 from time import sleep
 
+from ticker_tables import is_ticker_table
+
 def clean_symbols(string):
     """Cleans symbols like BRK.B to BRK-B for yfinance compatibility."""
     return string.replace('.', '-')
@@ -13,15 +16,23 @@ def clean_symbols(string):
 class SP1500Database:
     def __init__(self, interval='1d'):
         self.interval = interval
-        self.user = "postgres"
-        self.password = "sarina00"
-        self.host = "127.0.0.1"
-        self.port = "5431"
+        self.user = os.getenv("DB_USER", "postgres")
+        self.password = os.getenv("DB_PASSWORD", "sarina00")
+        self.host = os.getenv("DB_HOST", "127.0.0.1")
+        self.port = os.getenv("DB_PORT", "5431")
         self.db_name = f"sp1500_{self.interval}".lower()
         self.tickers = []
         self.engine = None
-        # ETF List - Sector ETFs to track
-        self.ETF_LIST = ['XLK', 'XLV', 'XLF', 'XLY', 'XLI', 'XLC', 'XLP', 'XLE', 'XLB', 'XLRE', 'XLU']
+        # ETF List - Sector ETFs + broad-market index proxies
+        self.ETF_LIST = [
+            # Sector ETFs (existing)
+            'XLK', 'XLV', 'XLF', 'XLY', 'XLI', 'XLC', 'XLP', 'XLE', 'XLB', 'XLRE', 'XLU',
+            # Broad-market index proxies (for portfolio backtest SPY/alpha)
+            'SPY',  # S&P 500 ETF
+            'DIA',  # Dow Jones Industrial Average ETF
+            'QQQ',  # Nasdaq-100 ETF
+            'IWM',  # Russell 2000 ETF (small-cap)
+        ]
         # Initialize engine early to allow ticker fetching from DB
         conn_str = f'postgresql://{self.user}:{self.password}@{self.host}:{self.port}/{self.db_name}'
         self.engine = create_engine(conn_str)
@@ -48,7 +59,9 @@ class SP1500Database:
                         AND table_name NOT IN ('stock_metadata', 'stock_financials_quarterly')
                     """)
                     res = conn.execute(query)
-                    db_tickers = [row[0].upper() for row in res]
+                    db_tickers = [
+                        row[0].upper() for row in res if is_ticker_table(row[0])
+                    ]
 
                 if db_tickers:
                     self.tickers = sorted(db_tickers)
@@ -149,7 +162,7 @@ class SP1500Database:
                 if start_date.date() < trading_day_cutoff:
                     sleep(1.0)  # Only sleep when actually making an API call
                     print(f"\n📥 [{symbol}] Last date: {start_date.date()} — Fetching new data from {start_date.date()}...")
-                    new_data = yf.Ticker(symbol).history(interval=self.interval, start=start_date)
+                    new_data = yf.Ticker(symbol).history(interval=self.interval, start=start_date, timeout=60)
 
                     if not new_data.empty:
                         new_data.index = pd.to_datetime(new_data.index)
@@ -172,7 +185,7 @@ class SP1500Database:
                 try:
                     sleep(1.0)  # Rate limit even for initial downloads
                     print(f"\n📥 [{symbol}] No existing data found — downloading full history...")
-                    data = yf.Ticker(symbol).history(interval=self.interval, period='max')
+                    data = yf.Ticker(symbol).history(interval=self.interval, period='max', timeout=60)
                     if not data.empty:
                         data.index = pd.to_datetime(data.index)
                         if getattr(data.index, 'tz', None) is not None:

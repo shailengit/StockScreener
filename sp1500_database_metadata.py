@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import yfinance as yf
 from sqlalchemy import create_engine, text
@@ -5,7 +6,14 @@ from tqdm import tqdm
 from concurrent.futures import ThreadPoolExecutor
 import time
 
-DB_URL = 'postgresql://postgres:sarina00@127.0.0.1:5431/sp1500_1d'
+from ticker_tables import is_ticker_table
+
+DB_USER = os.getenv("DB_USER", "postgres")
+DB_PASSWORD = os.getenv("DB_PASSWORD", "sarina00")
+DB_HOST = os.getenv("DB_HOST", "127.0.0.1")
+DB_PORT = os.getenv("DB_PORT", "5431")
+DB_NAME = os.getenv("DB_NAME", "sp1500_1d")
+DB_URL = f'postgresql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}'
 engine = create_engine(DB_URL)
 
 def get_ticker_static_info(ticker):
@@ -33,7 +41,16 @@ def build_metadata_table():
     with engine.connect() as conn:
         query = text("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'")
         all_tickers = [row[0].upper() for row in conn.execute(query)
-                       if row[0] not in ['stock_metadata', 'stock_financials_quarterly']]
+                       if is_ticker_table(row[0])]
+
+    # Drop rows for non-ticker tables that earlier runs treated as symbols
+    # (DEPLOYMENTS, OS_*, JOURNAL_*, ...). The ticker column is the primary key.
+    with engine.begin() as conn:
+        removed = conn.execute(text(
+            r"DELETE FROM stock_metadata WHERE ticker !~ '^[A-Z]{1,5}(-[A-Z])?$'"
+        )).rowcount
+    if removed:
+        print(f"🧹 Removed {removed} non-ticker rows from stock_metadata")
 
     # 2. Check which tickers we ALREADY have in the metadata table
     existing_tickers = []

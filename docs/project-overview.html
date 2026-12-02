@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockScreener_2 - Project Overview</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --accent: #10b981;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --code-bg: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            margin-right: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card h2 .icon {
+            font-size: 1.5rem;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card li:last-child {
+            border-bottom: none;
+        }
+
+        .card li strong {
+            color: var(--text);
+        }
+
+        .card li span {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+
+        .architecture {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .architecture pre {
+            background: var(--code-bg);
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1rem;
+        }
+
+        .file-card {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 1rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .file-card h3 {
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .file-card p {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .file-card .tags {
+            margin-top: 0.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e0e7ff;
+            color: var(--primary-dark);
+            padding: 0.125rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-right: 0.25rem;
+        }
+
+        .tag.green {
+            background: #d1fae5;
+            color: #047857;
+        }
+
+        .tag.purple {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .tag.orange {
+            background: #ffedd5;
+            color: #c2410c;
+        }
+
+        .flow {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 2rem;
+            background: var(--card);
+            border-radius: 12px;
+        }
+
+        .flow-step {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .flow-step h4 {
+            color: var(--primary-dark);
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .flow-step p {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .flow-arrow {
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+
+        .database-schema {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .schema-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .schema-table th,
+        .schema-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .schema-table th {
+            background: #f1f5f9;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .schema-table code {
+            background: #f1f5f9;
+            padding: 0.125rem 0.375rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+        }
+
+        .indicators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .indicator-card {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .indicator-card h4 {
+            color: var(--primary);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .indicator-card ul {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            list-style: disc;
+            padding-left: 1.25rem;
+        }
+
+        .indicator-card li {
+            padding: 0.25rem 0;
+        }
+
+        .command-box {
+            background: var(--code-bg);
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+        }
+
+        .command-box .prompt {
+            color: #94a3b8;
+        }
+
+        .command-box .cmd {
+            color: #10b981;
+        }
+
+        .command-box .output {
+            color: #fbbf24;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            header {
+                padding: 2rem 1rem;
+            }
+
+            header h1 {
+                font-size: 1.75rem;
+            }
+
+            .flow {
+                flex-direction: column;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>StockScreener_2</h1>
+            <p>Multi-Agent AI Stock Screening System for S&P 1500</p>
+            <div>
+                <span class="badge">Python 3.10+</span>
+                <span class="badge">PostgreSQL</span>
+                <span class="badge">Agno Framework</span>
+                <span class="badge">Ollama LLM</span>
+                <span class="badge">43 Technical Indicators</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Overview Section -->
+        <section class="section">
+            <h2>📊 What is StockScreener_2?</h2>
+            <p>
+                StockScreener_2 is an <strong>algorithmic trading and stock screening platform</strong> that combines
+                technical analysis, fundamental analysis, and AI-powered agents to identify trading opportunities
+                within the S&P 1500 universe. It uses a team of specialized AI agents that collaborate to:
+            </p>
+            <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                <li>Screen stocks based on technical patterns (Bollinger Squeeze, OBV accumulation, breakouts)</li>
+                <li>Validate candidates with fundamental health checks (EPS acceleration, revenue growth)</li>
+                <li>Assess risk using metadata (market cap, sector, beta)</li>
+                <li>Backtest strategies against historical performance</li>
+            </ul>
+        </section>
+
+        <!-- Architecture Section -->
+        <section class="section">
+            <h2>🏛️ System Architecture</h2>
+            <div class="architecture">
+                <pre>
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         MULTI-AGENT SCREENING SYSTEM                        │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│   ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐         │
+│   │ Technical       │    │ Fundamental     │    │ Risk Manager    │         │
+│   │ Specialist      │───▶│ Specialist      │───▶│                 │         │
+│   │                 │    │                 │    │                 │         │
+│   │ • Bollinger     │    │ • EPS Growth    │    │ • Market Cap    │         │
+│   │   Squeeze       │    │ • Revenue Trend  │    │ • Beta          │         │
+│   │ • OBV           │    │ • Financial      │    │ • Sector        │         │
+│   │   Accumulation  │    │   Health         │    │   Diversification│        │
+│   │ • Breakout      │    │                 │    │                 │         │
+│   └─────────────────┘    └─────────────────┘    └─────────────────┘         │
+│           │                      │                      │                   │
+│           └──────────────────────┼──────────────────────┘                   │
+│                                  ▼                                          │
+│                    ┌─────────────────────────┐                             │
+│                    │   Performance Analyst    │                             │
+│                    │   (Backtesting)          │                             │
+│                    │                         │                             │
+│                    │ • Historical Returns     │                             │
+│                    │ • Strategy Validation    │                             │
+│                    └─────────────────────────┘                             │
+│                                  │                                          │
+│                                  ▼                                          │
+│                    ┌─────────────────────────┐                             │
+│                    │     Team Lead (LLM)      │                             │
+│                    │   Orchestrates &        │                             │
+│                    │   Synthesizes Output    │                             │
+│                    └─────────────────────────┘                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        POSTGRESQL DATABASE (sp1500_1d)                       │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│   ┌───────────────┐  ┌───────────────┐  ┌───────────────────────────────┐   │
+│   │ Price Tables  │  │ stock_metadata│  │ stock_financials_quarterly   │   │
+│   │               │  │               │  │ stock_financials_yearly      │   │
+│   │ aapl, msft,   │  │ • ticker (PK) │  │                               │   │
+│   │ goog, ...     │  │ • name        │  │ • Income Statement            │   │
+│   │               │  │ • sector      │  │ • Balance Sheet               │   │
+│   │ OHLCV + Date  │  │ • industry    │  │ • Cash Flow                   │   │
+│   │ (250 days)    │  │ • market_cap  │  │                               │   │
+│   └───────────────┘  │ • beta        │  └───────────────────────────────┘   │
+│                      └───────────────┘                                       │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         VISUALIZATION LAYER                                  │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│   ┌───────────────────────────────────────────────────────────────────┐    │
+│   │           chart_tradingview.py (Streamlit App)                     │    │
+│   │                                                                     │    │
+│   │   • TradingView-style interactive charts                           │    │
+│   │   • 43 technical indicators (overlay + separate panels)            │    │
+│   │   • Real-time parameter adjustment                                 │    │
+│   │   • Multi-pane layouts with volume                                 │    │
+│   └───────────────────────────────────────────────────────────────────┘    │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+                </pre>
+            </div>
+        </section>
+
+        <!-- Key Components -->
+        <section class="section">
+            <h2>📁 Key Components</h2>
+            <div class="file-grid">
+                <div class="file-card">
+                    <h3>agnoMultiAgentTrader_2.py</h3>
+                    <p>General-purpose multi-agent screener with technical + fundamental + risk analysis. Supports backtesting with cutoff dates.</p>
+                    <div class="tags">
+                        <span class="tag">Agent v2</span>
+                        <span class="tag green">Backtesting</span>
+                        <span class="tag purple">Team Orchestration</span>
+                    </div>
+                </div>
+
+                <div class="file-card">
+                    <h3>agnoMultiAgentTrader_3.py</h3>
+                    <p>"Dormant Giant" screener specialized in volatility compression + EPS acceleration patterns for breakout detection.</p>
+                    <div class="tags">
+                        <span class="tag">Agent v3</span>
+                        <span class="tag green">Breakout Detection</span>
+                        <span class="tag orange">Specialized</span>
+                    </div>
+                </div>
+
+                <div class="file-card">
+                    <h3>chart_tradingview.py</h3>
+                    <p>Streamlit web app for TradingView-style interactive charts with technical indicator overlays.</p>
+                    <div class="tags">
+                        <span class="tag">Visualization</span>
+                        <span class="tag green">Streamlit</span>
+                        <span class="tag purple">43 Indicators</span>
+                    </div>
+                </div>
+
+                <div class="file-card">
+                    <h3>plot_ohlcv.py</h3>
+                    <p>CLI tool for plotting OHLCV data with technical indicators using Plotly. Supports all 43 ta indicators.</p>
+                    <div class="tags">
+                        <span class="tag">CLI Tool</span>
+                        <span class="tag green">Plotly</span>
+                        <span class="tag purple">Indicators</span>
+                    </div>
+                </div>
+
+                <div class="file-card">
+                    <h3>sp1500_database_technical.py</h3>
+                    <p>Database updater for daily OHLCV price data. Fetches from yfinance and stores in PostgreSQL.</p>
+                    <div class="tags">
+                        <span class="tag">Data Pipeline</span>
+                        <span class="tag green">yfinance</span>
+                        <span class="tag orange">S&P 1500</span>
+                    </div>
+                </div>
+
+                <div class="file-card">
+                    <h3>sp1500_database_metadata.py</h3>
+                    <p>Fetches company metadata (sector, industry, market cap, beta) from yfinance API.</p>
+                    <div class="tags">
+                        <span class="tag">Metadata</span>
+                        <span class="tag green">yfinance</span>
+                    </div>
+                </div>
+
+                <div class="file-card">
+                    <h3>sp1500_database_fundamental_*.py</h3>
+                    <p>Quarterly and yearly financial statement scrapers (income, balance sheet, cash flow).</p>
+                    <div class="tags">
+                        <span class="tag">Fundamentals</span>
+                        <span class="tag green">Financials</span>
+                        <span class="tag purple">EPS/Growth</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Agent Workflow -->
+        <section class="section">
+            <h2>🔄 Agent Workflow</h2>
+            <div class="flow">
+                <div class="flow-step">
+                    <h4>Technical Scan</h4>
+                    <p>Bollinger/OBV/Breakout</p>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">
+                    <h4>Fundamental Check</h4>
+                    <p>EPS Acceleration</p>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">
+                    <h4>Risk Assessment</h4>
+                    <p>Cap/Beta/Sector</p>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">
+                    <h4>Performance</h4>
+                    <p>Backtest Returns</p>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">
+                    <h4>Synthesis</h4>
+                    <p>Markdown Report</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Database Schema -->
+        <section class="section">
+            <h2>🗄️ Database Schema</h2>
+            <div class="database-schema">
+                <p style="margin-bottom: 1rem;">The PostgreSQL database <code>sp1500_1d</code> contains:</p>
+
+                <table class="schema-table">
+                    <thead>
+                        <tr>
+                            <th>Table Type</th>
+                            <th>Schema</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Price Tables</strong></td>
+                            <td><code>{ticker}</code> (e.g., <code>aapl</code>, <code>msft</code>)</td>
+                            <td>Daily OHLCV data with Date index. ~250 trading days per table.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Metadata</strong></td>
+                            <td><code>stock_metadata</code></td>
+                            <td>ticker, name, sector, industry, market_cap, beta</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Quarterly Financials</strong></td>
+                            <td><code>stock_financials_quarterly</code></td>
+                            <td>Income statement, balance sheet, cash flow (quarterly)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Yearly Financials</strong></td>
+                            <td><code>stock_financials_yearly</code></td>
+                            <td>Income statement, balance sheet, cash flow (annual)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Technical Indicators -->
+        <section class="section">
+            <h2>📈 Technical Indicators (43 Total)</h2>
+            <div class="indicators-grid">
+                <div class="indicator-card">
+                    <h4>Trend (15)</h4>
+                    <ul>
+                        <li>SMA, EMA, WMA, KAMA</li>
+                        <li>MACD, ADX, Aroon, CCI</li>
+                        <li>Ichimoku Cloud, PSAR</li>
+                        <li>KST, Mass Index, STC, TRIX</li>
+                        <li>DPO, Vortex Indicator</li>
+                    </ul>
+                </div>
+
+                <div class="indicator-card">
+                    <h4>Momentum (11)</h4>
+                    <ul>
+                        <li>RSI, Stochastic, StochRSI</li>
+                        <li>TSI, Williams %R, ROC</li>
+                        <li>Awesome Oscillator</li>
+                        <li>Ultimate Oscillator, KAMA</li>
+                        <li>PPO, PVO</li>
+                    </ul>
+                </div>
+
+                <div class="indicator-card">
+                    <h4>Volatility (5)</h4>
+                    <ul>
+                        <li>Bollinger Bands</li>
+                        <li>Average True Range (ATR)</li>
+                        <li>Keltner Channel</li>
+                        <li>Donchian Channel</li>
+                        <li>Ulcer Index</li>
+                    </ul>
+                </div>
+
+                <div class="indicator-card">
+                    <h4>Volume (9)</h4>
+                    <ul>
+                        <li>On-Balance Volume (OBV)</li>
+                        <li>Money Flow Index (MFI)</li>
+                        <li>Chaikin Money Flow (CMF)</li>
+                        <li>VWAP, Force Index</li>
+                        <li>Accumulation/Distribution</li>
+                        <li>Ease of Movement, VPT, NVI</li>
+                    </ul>
+                </div>
+
+                <div class="indicator-card">
+                    <h4>Others (3)</h4>
+                    <ul>
+                        <li>Daily Return</li>
+                        <li>Daily Log Return</li>
+                        <li>Cumulative Return</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Usage Examples -->
+        <section class="section">
+            <h2>🚀 Usage Examples</h2>
+
+            <h3 style="margin-top: 1.5rem; margin-bottom: 1rem;">Multi-Agent Screening</h3>
+            <div class="command-box">
+<span class="prompt"># General screening with backtesting (v2)</span>
+<span class="cmd">python agnoMultiAgentTrader_2.py</span> --cutoff-date 2024-01-15 \
+    --prompt "Find me 5 Small or Mid Cap stocks in an uptrend"
+
+<span class="prompt"># Dormant Giant pattern detection (v3)</span>
+<span class="cmd">python agnoMultiAgentTrader_3.py</span>
+            </div>
+
+            <h3 style="margin-top: 1.5rem; margin-bottom: 1rem;">Interactive Charts</h3>
+            <div class="command-box">
+<span class="prompt"># Launch Streamlit app</span>
+<span class="cmd">streamlit run chart_tradingview.py</span>
+
+<span class="prompt"># CLI plotting with indicators</span>
+<span class="cmd">python plot_ohlcv.py</span> AAPL --period 365
+            </div>
+
+            <h3 style="margin-top: 1.5rem; margin-bottom: 1rem;">Database Updates</h3>
+            <div class="command-box">
+<span class="prompt"># Daily price data update</span>
+<span class="cmd">python sp1500_database_technical.py</span>
+
+<span class="prompt"># Metadata refresh</span>
+<span class="cmd">python sp1500_database_metadata.py</span>
+
+<span class="prompt"># Financial statements</span>
+<span class="cmd">python sp1500_database_fundamental_qtrly.py</span>
+<span class="cmd">python sp1500_database_fundamental_yearly.py</span>
+            </div>
+        </section>
+
+        <!-- Agent Versions -->
+        <section class="section">
+            <h2>🤖 Agent Versions Comparison</h2>
+            <div class="card" style="max-width: 100%;">
+                <table class="schema-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Version 2 (agnoMultiAgentTrader_2.py)</th>
+                            <th>Version 3 (agnoMultiAgentTrader_3.py)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Purpose</strong></td>
+                            <td>General screening with flexible prompts</td>
+                            <td>"Dormant Giant" breakout detection</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Technical Analysis</strong></td>
+                            <td>All 43 indicators via ta library</td>
+                            <td>Bollinger Squeeze + OBV + Breakout patterns</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fundamental Check</strong></td>
+                            <td>Revenue growth trends</td>
+                            <td>EPS acceleration verification</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Backtesting</strong></td>
+                            <td>Yes (cutoff_date parameter)</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Risk Assessment</strong></td>
+                            <td>Market cap, beta, sector diversification</td>
+                            <td>Stop-loss recommendations</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Model</strong></td>
+                            <td>Configurable (Ollama)</td>
+                            <td>Configurable (Ollama)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Environment Setup -->
+        <section class="section">
+            <h2>⚙️ Environment Setup</h2>
+            <div class="command-box">
+<span class="prompt"># 1. Create virtual environment</span>
+<span class="cmd">python</span> -m venv venv
+<span class="cmd">source</span> venv/bin/activate  <span class="prompt"># On Windows: venv\Scripts\activate</span>
+
+<span class="prompt"># 2. Install dependencies</span>
+<span class="cmd">pip</span> install -r requirements.txt
+
+<span class="prompt"># 3. Configure environment</span>
+<span class="cmd">cp</span> .env.example .env
+<span class="prompt"># Edit .env with your database credentials</span>
+
+<span class="prompt"># Environment variables required:</span>
+DB_USER=postgres
+DB_PASSWORD=your_password
+DB_HOST=127.0.0.1
+DB_PORT=5431
+DB_NAME=sp1500_1d
+            </div>
+        </section>
+
+        <!-- Cards Summary -->
+        <div class="grid">
+            <div class="card">
+                <h2><span class="icon">🔒</span> Security Features</h2>
+                <ul>
+                    <li><strong>Environment Variables</strong> <span>- All credentials in .env</span></li>
+                    <li><strong>Parameterized Queries</strong> <span>- SQL injection prevention</span></li>
+                    <li><strong>Ticker Validation</strong> <span>- Input sanitization</span></li>
+                    <li><strong>Connection Pooling</strong> <span>- Safe concurrent access</span></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">⚡</span> Performance</h2>
+                <ul>
+                    <li><strong>ProcessPoolExecutor</strong> <span>- Parallel processing</span></li>
+                    <li><strong>Connection Pooling</strong> <span>- QueuePool with 10 connections</span></li>
+                    <li><strong>Index Optimization</strong> <span>- Date indexes on all tables</span></li>
+                    <li><strong>Lazy Loading</strong> <span>- Only fetch needed data</span></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">📊</span> Data Sources</h2>
+                <ul>
+                    <li><strong>yfinance</strong> <span>- Price data & financials</span></li>
+                    <li><strong>S&P 1500 Universe</strong> <span>- ~1500 stocks + ETFs</span></li>
+                    <li><strong>Historical Data</strong> <span>- Daily OHLCV since inception</span></li>
+                    <li><strong>Real-time Updates</strong> <span>- Scheduler support</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Dependencies -->
+        <section class="section">
+            <h2>📦 Key Dependencies</h2>
+            <div class="card" style="max-width: 100%;">
+                <pre style="background: #f1f5f9; padding: 1rem; border-radius: 8px; overflow-x: auto;">
+pandas               # Data manipulation
+numpy                # Numerical operations
+sqlalchemy           # Database ORM
+psycopg2-binary      # PostgreSQL adapter
+yfinance             # Yahoo Finance data
+ta                   # Technical Analysis library (43 indicators)
+plotly               # Visualization
+streamlit            # Web app framework
+streamlit-lightweight-charts-pro  # TradingView-style charts
+tqdm                 # Progress bars
+agno                 # Multi-agent framework
+ollama               # LLM integration
+                </pre>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            StockScreener_2 — Multi-Agent AI Stock Screening System<br>
+            <span style="color: var(--secondary);">Built with Python, PostgreSQL, Agno Framework, and Ollama</span>
+        </p>
+    </footer>
+</body>
+</html>
